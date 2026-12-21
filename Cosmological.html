@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>The Cosmological Argument — AQA Philosophy Mindmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Haven base tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* 2. User-requested mindmap palette adaptation (Example html sky-blue & slate) */
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #e0f2fe;
+      --surface-container-high: #f1f5f9;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      --primary: #0369a1;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #0c4a6e;
+      --accent-sky: #0284c7;
+      --badge-bg: #e0f2fe;
+      --subnode-bg: #f8fafc;
+      --quote-bg: #f0f9ff;
+      --line-color: #94a3b8;
+      --shadow-root: 0 10px 15px -3px rgba(3, 105, 161, 0.2);
+      --shadow-card: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+      --shadow-card-hover: 0 8px 14px -3px rgba(3, 105, 161, 0.14);
+
+      /* 3. Shared tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: #0369a1;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.875rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      background-color: var(--background);
+      color: var(--on-surface);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .site-header {
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .nav-btn:active {
+      background-color: var(--surface-container-high);
+    }
+
+    .header-title-block {
+      text-align: center;
+    }
+
+    .header-title-block h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .header-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--badge-bg);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-feedback {
+      max-width: 1600px;
+      margin: var(--space-sm) auto 0;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--quote-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .nav-feedback.is-visible {
+      display: flex;
+    }
+
+    .nav-feedback-close {
+      background: transparent;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      width: 100%;
+      flex: 1;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Mindmap Toolbar */
+    .mindmap-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      box-shadow: var(--shadow-card);
+    }
+
+    .toolbar-search {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .toolbar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tool-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .tool-btn.is-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tool-btn.is-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .tool-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Mindmap Structure */
+    .mindmap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      position: relative;
+    }
+
+    .root-node {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-2xl);
+      border-radius: var(--rounded-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+      letter-spacing: -0.01em;
+      box-shadow: var(--shadow-root);
+      z-index: 2;
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .root-node-sub {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      opacity: 0.92;
+    }
+
+    .branches-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      width: 100%;
+      position: relative;
+      align-items: start;
+    }
+
+    .branches-wrapper.is-single-branch {
+      grid-template-columns: minmax(0, 880px);
+      justify-content: center;
+    }
+
+    .branches-wrapper.is-single-branch::after {
+      display: none;
+    }
+
+    /* Connector lines from Root Node to the two columns */
+    .branches-wrapper::before {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--space-2xl));
+      left: 50%;
+      width: 3px;
+      height: calc(var(--space-lg) + 4px);
+      background-color: var(--line-color);
+      transform: translateX(-50%);
+    }
+
+    .branches-wrapper::after {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--space-md) - 4px);
+      left: 25%;
+      width: 50%;
+      height: 3px;
+      background-color: var(--line-color);
+    }
+
+    .branch-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: relative;
+      container-type: inline-size;
+    }
+
+    .branch-column::before {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--space-md) - 4px);
+      left: 50%;
+      width: 3px;
+      height: calc(var(--space-md) + 4px);
+      background-color: var(--line-color);
+      transform: translateX(-50%);
+    }
+
+    .branch-group-header {
+      background-color: var(--primary-container);
+      border: 2px solid var(--accent-sky);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .branch-group-desc {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-primary-container);
+    }
+
+    /* Node Cards */
+    .node-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .node-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .node-card.is-hidden {
+      display: none;
+    }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .node-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .badge {
+      background-color: var(--badge-bg);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sub-nodes-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Expandable Sub-node */
+    .sub-node {
+      background-color: var(--subnode-bg);
+      border: 1px solid var(--outline);
+      border-left: 3px solid var(--accent-sky);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow: hidden;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node.active {
+      background-color: var(--surface-container-low);
+      border-left-color: var(--primary);
+    }
+
+    .sub-node-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .sub-node-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .sub-content {
+      display: none;
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      border-top: 1px dashed var(--outline);
+    }
+
+    .sub-node.active .sub-content {
+      display: block;
+    }
+
+    .sub-content ul {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+      list-style-type: disc;
+    }
+
+    .sub-content li {
+      margin-bottom: var(--space-sm);
+      max-width: 68ch;
+    }
+
+    .sub-content li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-content strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .quote-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--quote-bg);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+      font-style: italic;
+    }
+
+    .quote-source {
+      display: block;
+      margin-top: var(--space-xs);
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .premise-list {
+      margin: var(--space-xs) 0 var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--subnode-bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      list-style: none;
+    }
+
+    .premise-list li {
+      margin-bottom: var(--space-xs);
+      padding-left: 0;
+    }
+
+    .premise-tag {
+      display: inline-block;
+      min-width: 2.1rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--primary);
+    }
+
+    /* Comparison Table inside Synthesis Node */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .summary-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .summary-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    .empty-state {
+      display: none;
+      width: 100%;
+      text-align: center;
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @container (max-width: 440px) {
+      .node-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .branches-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+      }
+      .branches-wrapper::before,
+      .branches-wrapper::after,
+      .branch-column::before {
+        display: none;
+      }
+      .root-node {
+        margin-bottom: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+      }
+      .nav-container {
+        justify-content: center;
+      }
+      .header-status {
+        justify-content: center;
+      }
+      .container {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .node-card {
+        padding: var(--space-md);
+      }
+      .mindmap-toolbar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="nav-container">
+        <button type="button" class="nav-btn" onclick="handleHomeNav()">
+          <i data-lucide="home" width="16" height="16" aria-hidden="true"></i>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="handleBackNav()">
+          <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <div class="header-title-block">
+        <h1>The cosmological argument</h1>
+        <p class="header-subtitle">AQA A-level Philosophy (7172) · Paper 2: Metaphysics of God (3.3.2)</p>
+      </div>
+
+      <div class="header-status">
+        <span class="progress-pill" id="progress-pill">0 / 14 nodes open</span>
+      </div>
+    </div>
+
+    <div class="nav-feedback" id="nav-feedback" role="status" aria-live="polite">
+      <span id="nav-feedback-text"></span>
+      <button type="button" class="nav-feedback-close" onclick="dismissNavFeedback()">Dismiss</button>
+    </div>
+  </header>
+
+  <main class="container page-grid">
+    <div class="mindmap-toolbar" aria-label="Mindmap controls">
+      <div class="toolbar-search">
+        <label class="toolbar-label" for="concept-search">Filter by philosopher, term, or argument</label>
+        <input
+          type="search"
+          id="concept-search"
+          class="search-input"
+          oninput="filterMindmap(this.value)"
+        >
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" class="tool-btn is-active" id="filter-all" onclick="setBranchFilter('all')">All branches</button>
+        <button type="button" class="tool-btn" id="filter-arguments" onclick="setBranchFilter('arguments')">Arguments only</button>
+        <button type="button" class="tool-btn" id="filter-criticisms" onclick="setBranchFilter('criticisms')">Objections only</button>
+        <button type="button" class="tool-btn is-primary" onclick="expandAllNodes()">Expand all</button>
+        <button type="button" class="tool-btn" onclick="collapseAllNodes()">Collapse all</button>
+      </div>
+    </div>
+
+    <div class="mindmap">
+      <div class="root-node">
+        The Cosmological Argument
+        <span class="root-node-sub">From the cosmos, change, beginnings, or contingency to a first cause or necessary being</span>
+      </div>
+
+      <div class="branches-wrapper" id="branches-wrapper">
+        <!-- LEFT COLUMN: Core Concepts & Cosmological Arguments -->
+        <section class="branch-column" id="branch-arguments" aria-label="Core concepts and cosmological arguments">
+          <div class="branch-group-header">
+            Core concepts &amp; cosmological arguments
+            <span class="branch-group-desc">A posteriori deductive arguments from temporal beginnings, motion, causation, and contingency</span>
+          </div>
+
+          <!-- 1. Foundations & Terminology -->
+          <article class="node-card" data-branch="arguments">
+            <div class="node-header">
+              <h2>Foundations, logical forms &amp; key terms</h2>
+              <span class="badge">Foundations</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Definition, logical forms &amp; AQA assessment focus</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Cosmological arguments:</strong> A family of <em>a posteriori</em> (typically deductive) arguments that move from the universe’s existence—or features such as change, temporal beginnings, causation, or contingency—to an uncaused first cause or necessary explanation, identified with God.</li>
+                    <li><strong>Deductive form:</strong> Premises are intended to guarantee the conclusion; if valid and sound, it is logically impossible for the conclusion to be false.</li>
+                    <li><strong>Reductio ad absurdum:</strong> Used in Aquinas’ Ways—assumes the opposite (e.g., an infinite regress of dependent causes) to show it leads to absurdity (no present change or causation).</li>
+                    <li><strong>AQA specification focus (3.3.2):</strong> Pay close attention to nuances in logical form (deductive vs. inductive), the strength of conclusions (“a first cause exists” vs. “God must exist”), and the nature of God assumed or defended.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Core vocabulary: causation, contingency &amp; infinite series</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Temporal causation (“horizontal”):</strong> An order of cause and effect within time, where causes are temporally prior to their effects (basis of the Kalām argument).</li>
+                    <li><strong>Atemporal causation (“vertical”):</strong> A hierarchical order concerned with the sustained existence of beings regardless of time—whether the universe had a beginning or is infinitely old (Aquinas’ 1st &amp; 2nd Ways; Descartes).</li>
+                    <li><strong>Causal principle:</strong> Every event (e.g., coming into existence) has a cause; more broadly, everything that exists or occurs has an explanation (cause or sufficient reason).</li>
+                    <li><strong>Contingent existence:</strong> Beings or states of affairs that are possible but not necessary—they could be otherwise or not exist at all, so they depend on something else for their existence.</li>
+                    <li><strong>Necessary existence:</strong> A being whose non-existence is impossible (self-existent / <em>aseity</em>), accounting for the existence of contingent things.</li>
+                    <li><strong>Infinite series:</strong> A series without limits or boundaries (e.g., positive and negative integers); critics argue an infinite regress removes the need for a first cause.</li>
+                    <li><strong>Principle of Sufficient Reason (Leibniz):</strong> Every factual state of affairs has a sufficient reason explaining why it holds rather than some other.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Kalam Cosmological Argument -->
+          <article class="node-card" data-branch="arguments">
+            <div class="node-header">
+              <h2>The Kalām cosmological argument</h2>
+              <span class="badge">Temporal causation</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Al-Ghazali &amp; William Lane Craig: beginning of the universe</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Nature of the argument:</strong> A deductive, <em>a posteriori</em>, “temporal” / “horizontal” cosmological argument rooted in Islamic philosophy, centred on the claim that physical reality began to exist.</li>
+                  </ul>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> Everything that begins to exist has a cause.</li>
+                    <li><span class="premise-tag">P2:</span> The universe (i.e., complete physical reality) began to exist.</li>
+                    <li><span class="premise-tag">C1:</span> Therefore, the universe had a cause (itself uncaused—God).</li>
+                  </ul>
+                  <div class="quote-box">
+                    “Every being which begins has a cause for its beginning. Now the world is a being which begins. Therefore, it possesses a cause for its beginning.”
+                    <span class="quote-source">— al-Ghazali</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Aquinas' Three Ways -->
+          <article class="node-card" data-branch="arguments">
+            <div class="node-header">
+              <h2>Aquinas’ Three Ways (Summa Theologica)</h2>
+              <span class="badge">Aquinas</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>1st Way: Argument from motion (change)</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Overview:</strong> A deductive, <em>a posteriori</em> argument using <em>reductio ad absurdum</em>. “Motion” means change from <em>potentially</em> X to <em>actually</em> X (e.g., cold water has the potential to be hot, actualised by a flame that is actually hot).</li>
+                  </ul>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> The universe contains motion (change from potentially X to actually X).</li>
+                    <li><span class="premise-tag">P2:</span> Nothing can move/change itself (actualise its own potential)—it must be changed by something distinct from it already in actuality.</li>
+                    <li><span class="premise-tag">P3:</span> If there were an infinite series of secondary movers/changers, there would be no first mover/changer.</li>
+                    <li><span class="premise-tag">P4:</span> If there were no first mover/changer, there could not be any motion/change (removing the cause removes the effect).</li>
+                    <li><span class="premise-tag">C1:</span> Therefore, given P1, there must be a first mover/changer (unchanged changer / unmoved mover).</li>
+                    <li><span class="premise-tag">P5:</span> God is this first mover/changer (pure actuality / <em>actus purus</em>).</li>
+                    <li><span class="premise-tag">C2:</span> Therefore, God exists.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “It is certain, and evident to our senses, that in the world some things are in motion. Now whatever is in motion is put in motion by another… For motion is nothing else than the reduction of something from potentiality to actuality. But nothing can be reduced from potentiality to actuality, except by something in a state of actuality.”
+                    <span class="quote-source">— Thomas Aquinas, Summa Theologica (Part 1, Q2, Art. 3)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>2nd Way: Argument from efficient causation</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Overview:</strong> A deductive, <em>a posteriori</em> argument concerning efficient causality as an atemporal / vertical / hierarchical sustaining sequence of cause and effect, using <em>reductio ad absurdum</em>.</li>
+                  </ul>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> We know that the world contains (efficient) causation (an order of cause and effect).</li>
+                    <li><span class="premise-tag">P2:</span> Nothing can be the efficient cause of itself (if it could, it would have to be metaphysically prior to itself, which is impossible).</li>
+                    <li><span class="premise-tag">P3:</span> If the series of efficient causes were infinite with no first efficient cause, there would be no intermediate or ultimate (present) causes (contradicting P1).</li>
+                    <li><span class="premise-tag">C1:</span> Therefore, there is a first (and sustaining) efficient cause—and this is what everyone calls God.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “There is no case known (neither is it, indeed, possible) in which a thing is found to be the efficient cause of itself; for so it would be prior to itself, which is impossible… Therefore it is necessary to admit a first efficient cause, to which everyone gives the name of God.”
+                    <span class="quote-source">— Thomas Aquinas, Summa Theologica (Part 1, Q2, Art. 3)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>3rd Way: Argument from contingency</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Overview:</strong> A deductive, <em>a posteriori</em> argument from possibility (contingent beings that are generated and corrupt) and necessity.</li>
+                  </ul>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> Contingent (“possible”) beings exist in the universe.</li>
+                    <li><span class="premise-tag">P2:</span> If everything were contingent, there would have been a time when nothing existed (what is possible not to be, at some time is not).</li>
+                    <li><span class="premise-tag">P3:</span> If this were so, there would be nothing now, because nothing comes from nothing.</li>
+                    <li><span class="premise-tag">P4:</span> Since contingent things do exist now (P1), there must be something that exists necessarily.</li>
+                    <li><span class="premise-tag">C1:</span> Therefore, something exists necessarily.</li>
+                    <li><span class="premise-tag">P5:</span> Every necessary thing either has its necessity caused by another or not.</li>
+                    <li><span class="premise-tag">P6:</span> An infinite regression of derived necessary causes is impossible.</li>
+                    <li><span class="premise-tag">C2:</span> Therefore, there must be a necessary being having of itself its own necessity—and this all people call God.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “Therefore, if everything is possible not to be, then at one time there could have been nothing in existence. Now if this were true, even now there would be nothing in existence… Therefore we cannot but postulate the existence of some being having of itself its own necessity, and not receiving it from another, but rather causing in others their necessity. This all men speak of as God.”
+                    <span class="quote-source">— Thomas Aquinas, Summa Theologica (Part 1, Q2, Art. 3)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Descartes -->
+          <article class="node-card" data-branch="arguments">
+            <div class="node-header">
+              <h2>Descartes’ argument from continuing existence</h2>
+              <span class="badge">Descartes</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Continuing existence &amp; the idea of God (Meditation 3)</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> I exist as a thinking being from one moment to the next, with an idea of a supremely perfect being.</li>
+                    <li><span class="premise-tag">P2:</span> I cannot be the cause of myself, as I would have made myself perfect (God), and I know I am imperfect.</li>
+                    <li><span class="premise-tag">P3:</span> Even if I had always existed (needing no cause of my beginning), continuing to exist from one moment to the next still requires a sustaining cause.</li>
+                    <li><span class="premise-tag">P4:</span> I cannot cause my continued existence: as essentially a thinking thing, I would know if I possessed that power, yet I do not.</li>
+                    <li><span class="premise-tag">P5:</span> No other finite being (e.g., my parents) is the ultimate cause: (a) they do not sustain me moment to moment, (b) they cannot explain my idea of God (a cause needs at least as much reality/perfection as its effect), and (c) they only produced my body, not me as essentially a thinking thing.</li>
+                    <li><span class="premise-tag">P6:</span> My continued existence cannot stem from separate non-divine causes; it must be one simple being without parts.</li>
+                    <li><span class="premise-tag">C1–C2:</span> The only possible cause of my continued existence is one supremely perfect being (God); therefore, God must exist.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “[T]his shows me quite clearly that I depend for my continued existence on some being other than myself… it is quite clear that there must be at least as much reality or perfection in the cause as in the effect. And therefore, given that I am a thinking thing and have within me some idea of God, the cause of me – whatever it is – must itself be a thinking thing and must have the idea of all the perfections that I attribute to God.”
+                    <span class="quote-source">— René Descartes, Meditation 3 (1641)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Leibniz -->
+          <article class="node-card" data-branch="arguments">
+            <div class="node-header">
+              <h2>Leibniz’s argument from contingency (PSR)</h2>
+              <span class="badge">Leibniz</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Principle of Sufficient Reason: facts &amp; beings (Monadology)</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Overview:</strong> An atemporal deductive argument from contingency. Can be formulated via “facts” (<em>Monadology</em>) or “things/beings” (<em>Theodicy</em>).</li>
+                  </ul>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> Principle of Sufficient Reason (PSR): every fact has an explanation providing a sufficient reason why things are as they are and not otherwise.</li>
+                    <li><span class="premise-tag">P2a:</span> <em>Truths of reasoning</em> are necessary (their opposite is impossible); their sufficient reason is found by <em>a priori</em> analysis into primitive truths of identity.</li>
+                    <li><span class="premise-tag">P2b:</span> <em>Truths of fact</em> are contingent (their opposite is possible); their sufficient reason cannot be found within other contingent truths, because each of those also requires a reason.</li>
+                    <li><span class="premise-tag">C1:</span> To provide a sufficient reason for any contingent fact, we must look outside the sequence of contingent facts.</li>
+                    <li><span class="premise-tag">C2–C4:</span> That sufficient reason must be a necessary substance—God; therefore, God exists.</li>
+                  </ul>
+                  <ul>
+                    <li><strong>Alternative “beings” layout (Theodicy):</strong> (1) Contingent beings require a sufficient reason; (2) this cannot ultimately lie in other contingent beings or any collection thereof; (3) so we require an explanation outside the collection of contingent beings; (4) this sufficient reason is a necessary being: God.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “But a sufficient reason must also be found for contingent truths… the train of detailed facts about contingencies – running down into ever more minute detail, or back to ever earlier times – doesn’t contain the sufficient reason, the ultimate reason, for any contingent fact. For that we must look outside the sequence of contingencies. That is why the ultimate reason for things must be in a necessary substance which we call ‘God’.”
+                    <span class="quote-source">— Gottfried Wilhelm Leibniz, Monadology §§32–39 (1714)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Objections, Criticisms & Responses -->
+        <section class="branch-column" id="branch-criticisms" aria-label="Objections, criticisms and responses">
+          <div class="branch-group-header">
+            Objections, criticisms &amp; responses
+            <span class="branch-group-desc">Core challenges from Hume, Russell, Mackie, and Cantor, with philosophical replies</span>
+          </div>
+
+          <!-- 1. Infinite Series -->
+          <article class="node-card" data-branch="criticisms">
+            <div class="node-header">
+              <h2>1. The possibility of an infinite series</h2>
+              <span class="badge">Infinite regress</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Critics (Cantor, Hume, Mackie) &amp; responses</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Target:</strong> The claim in Aquinas’ Ways and the Kalām argument that the causal or explanatory chain must stop at a first cause.</li>
+                    <li><strong>Georg Cantor (set theory):</strong> Late 19th / early 20th-century set theory shows that actual infinities can exist in a logically consistent way; most mathematicians accept infinity as coherent.</li>
+                    <li><strong>Hume’s objection:</strong> An infinite regress is a logical possibility because denying a finite regress involves no contradiction.</li>
+                    <li><strong>J. L. Mackie’s objection:</strong> If an infinite series exists, it just exists—there is no need for a first cause outside the series.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “If the material world rests upon a similar ideal world, this ideal world must rest upon some other; and so on, without end. It were better, therefore, never to look beyond the present material world.”
+                    <span class="quote-source">— David Hume, Dialogues Concerning Natural Religion</span>
+                  </div>
+                  <ul>
+                    <li><strong>Response (Big Bang cosmology):</strong> The Big Bang theory suggests the universe had a temporal beginning roughly 13.8 billion years ago rather than extending infinitely into the past.</li>
+                    <li><strong>Response (Traversing an actual infinite / Craig):</strong> An infinite chain of temporal causes would mean an infinite amount of time had already passed before the present, so the universe could never reach today or grow older—yet it is getting older.</li>
+                    <li><strong>Aquinas’ distinction:</strong> Even if an infinite <em>horizontal</em> (temporal) series were possible, an infinite <em>vertical</em> (atemporal, sustaining) series of dependent movers or efficient causes would eliminate all present motion and causation.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Causal Principle -->
+          <article class="node-card" data-branch="criticisms">
+            <div class="node-header">
+              <h2>2. Hume’s objection to the causal principle</h2>
+              <span class="badge">Causal principle</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Hume’s Fork critique &amp; replies from Anscombe and Craig</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Target:</strong> The premise that “everything that begins to exist has a cause” (especially Kalām P1) and universal causal necessity.</li>
+                    <li><strong>Hume’s Fork — not a relation of ideas:</strong> Denying causation is not a contradiction; we can conceive of something coming into existence uncaused, and we never observe causal necessity directly.</li>
+                    <li><strong>Hume’s Fork — not a matter of fact:</strong> Finite experience can never establish a universal, necessary truth covering all events, especially the origin of the universe as a whole.</li>
+                    <li><strong>G. E. M. Anscombe’s response (1974):</strong> Thinking of a rabbit appearing without thinking of its cause merely leaves the cause out of the mental picture; that is not the same as conceiving of a rabbit appearing with <em>no cause at all</em>. Thus Hume’s test does not prove uncaused beginnings are possible (even though it does not prove the causal principle true).</li>
+                    <li><strong>William Lane Craig’s response:</strong> If things could come from nothing with no cause, nothing stops a horse appearing in a living room. Exempting only the universe is special pleading unless a relevant difference is given (while still leaving room to separate the start of spacetime from events inside it).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Fallacy of Composition -->
+          <article class="node-card" data-branch="criticisms">
+            <div class="node-header">
+              <h2>3. The fallacy of composition</h2>
+              <span class="badge">Russell critique</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Russell’s parts-to-whole objection &amp; Edwards’ reply</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Target:</strong> Specifically attacks Leibniz’s argument from contingency (and other versions inferring that the universe as a whole needs an explanation because each part inside it does).</li>
+                    <li><strong>Fallacy of composition:</strong> Falsely attributing a property true of every member of a set to the set itself (e.g., “Hydrogen is not wet; oxygen is not wet; therefore H₂O is not wet”).</li>
+                    <li><strong>Bertrand Russell’s “mother” analogy (BBC debate with Father Copleston):</strong> Every individual human has a mother, and the human species is composed of individual humans—yet it is fallacious to conclude the entire human species has a mother. Likewise, inferring that the universe as a whole has a cause just because every event inside it has a cause commits the same fallacy.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “I should say that the universe is just there, and that’s all.”
+                    <span class="quote-source">— Bertrand Russell (Russell–Copleston Debate)</span>
+                  </div>
+                  <ul>
+                    <li><strong>Possible response (Paul Edwards, 1975):</strong> Inferring characteristics of a whole from its parts is not <em>always</em> fallacious. If every voter in Tunbridge Wells votes Conservative, it is valid to say the constituency is Conservative, because “constituency” is defined by the individuals within it. Similarly, defenders argue a collection of wholly contingent things remains contingent and cannot explain itself.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Impossibility of a Necessary Being -->
+          <article class="node-card" data-branch="criticisms">
+            <div class="node-header">
+              <h2>4. The impossibility of a necessary being</h2>
+              <span class="badge">Necessary being</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Hume &amp; Russell’s critique vs. Hick’s factual necessity</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Target:</strong> The claim (Aquinas’ 3rd Way, Leibniz) that a necessary being ends the explanatory chain.</li>
+                  </ul>
+                  <div class="quote-box">
+                    “Whatever we conceive as existent, we can also conceive as non-existent. There is no being, therefore, whose non-existence implies a contradiction.”
+                    <span class="quote-source">— David Hume, Dialogues Concerning Natural Religion</span>
+                  </div>
+                  <div class="quote-box">
+                    “The word ‘necessary’, it seems to me, is a useless word except as applied to analytic propositions, not to things.”
+                    <span class="quote-source">— Bertrand Russell</span>
+                  </div>
+                  <ul class="premise-list">
+                    <li><span class="premise-tag">P1:</span> “Necessary” applies only to propositions—specifically, analytic propositions.</li>
+                    <li><span class="premise-tag">P2:</span> An analytic proposition is one it is self-contradictory to deny.</li>
+                    <li><span class="premise-tag">P3:</span> It is not self-contradictory to say “God does not exist”.</li>
+                    <li><span class="premise-tag">C:</span> Therefore, “God exists” is neither analytic nor a necessary proposition.</li>
+                  </ul>
+                  <ul>
+                    <li><strong>Hume’s alternative brute-fact question:</strong> <em>“Why may not the material universe be the necessarily existent Being?”</em></li>
+                    <li><strong>John Hick’s response (logical vs. factual necessity):</strong>
+                      <ul>
+                        <li><em>Logical necessity</em> belongs to propositions true by definition (e.g., “a bachelor is unmarried”). Hume and Russell show God is not logically necessary in this sense.</li>
+                        <li><em>Factual necessity (aseity)</em> refers to a self-existent, uncaused, eternal reality upon which everything else depends in the actual world.</li>
+                        <li>Hick argues cosmological arguments concern <strong>factual necessity</strong>, not logical necessity—so Hume and Russell misunderstand what “necessary being” means in this context.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Synthesis & Set Texts -->
+          <article class="node-card" data-branch="criticisms">
+            <div class="node-header">
+              <h2>Summary of objections</h2>
+              <span class="badge">Exam synthesis</span>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span>Quick-reference table: objections, targets &amp; replies</span>
+                  <span class="sub-node-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <div class="table-wrap">
+                    <table class="summary-table">
+                      <thead>
+                        <tr>
+                          <th>Objection</th>
+                          <th>Main thinker</th>
+                          <th>Target</th>
+                          <th>Key response</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Infinite series</strong></td>
+                          <td>Critics of Aquinas &amp; Kalām (Cantor, Hume, Mackie)</td>
+                          <td>Chain must stop at a first cause</td>
+                          <td>Big Bang cosmology; traversing infinite time (Craig); vertical vs. horizontal series</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Causal principle</strong></td>
+                          <td>Hume (Hume’s Fork)</td>
+                          <td>Beginning to exist needs a cause</td>
+                          <td>Anscombe (omitting cause ≠ uncaused); Craig (special pleading / horse example)</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Fallacy of composition</strong></td>
+                          <td>Russell (Copleston debate)</td>
+                          <td>Whole universe needs explanation</td>
+                          <td>Paul Edwards (not always fallacious; constituency example)</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Impossibility of a necessary being</strong></td>
+                          <td>Hume &amp; Russell</td>
+                          <td>Necessary being ends chain</td>
+                          <td>John Hick (factual necessity / <em>aseity</em> vs. logical necessity)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+            
+
+      <div class="empty-state" id="empty-state" role="status">
+        <p><strong>No matching nodes found.</strong> Try another philosopher or concept (for example, <em>Aquinas</em>, <em>Leibniz</em>, <em>Hume</em>, <em>Russell</em>, or <em>contingency</em>).</p>
+        <button type="button" class="tool-btn is-primary" onclick="resetFilters()">Reset filters</button>
+      </div>
+    </div>
+  </main>
+
+
+
+  <script>
+    const historyStack = [];
+    let currentBranchFilter = 'all';
+
+    function updateProgress() {
+      const subNodes = document.querySelectorAll('.sub-node');
+      const openNodes = document.querySelectorAll('.sub-node.active');
+      const pill = document.getElementById('progress-pill');
+      if (pill) {
+        pill.textContent = `${openNodes.length} / ${subNodes.length} nodes open`;
+      }
+    }
+
+    function toggleNode(triggerBtn) {
+      if (!triggerBtn) return;
+      const subNode = triggerBtn.closest('.sub-node');
+      if (!subNode) return;
+
+      const wasActive = subNode.classList.contains('active');
+      historyStack.push({ type: 'toggle', node: subNode, prevState: wasActive });
+
+      subNode.classList.toggle('active');
+      const isNowActive = subNode.classList.contains('active');
+      triggerBtn.setAttribute('aria-expanded', isNowActive ? 'true' : 'false');
+
+      const icon = triggerBtn.querySelector('.sub-node-icon');
+      if (icon) {
+        icon.textContent = isNowActive ? '−' : '+';
+      }
+      updateProgress();
+    }
+
+    function expandAllNodes() {
+      const subNodes = document.querySelectorAll('.sub-node');
+      subNodes.forEach((node) => {
+        node.classList.add('active');
+        const btn = node.querySelector('.sub-node-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        const icon = node.querySelector('.sub-node-icon');
+        if (icon) icon.textContent = '−';
+      });
+      updateProgress();
+    }
+
+    function collapseAllNodes() {
+      const subNodes = document.querySelectorAll('.sub-node');
+      subNodes.forEach((node) => {
+        node.classList.remove('active');
+        const btn = node.querySelector('.sub-node-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        const icon = node.querySelector('.sub-node-icon');
+        if (icon) icon.textContent = '+';
+      });
+      updateProgress();
+    }
+
+    function setBranchFilter(branch) {
+      currentBranchFilter = branch;
+      const btnAll = document.getElementById('filter-all');
+      const btnArgs = document.getElementById('filter-arguments');
+      const btnCrit = document.getElementById('filter-criticisms');
+      [btnAll, btnArgs, btnCrit].forEach((b) => {
+        if (b) b.classList.remove('is-active');
+      });
+
+      if (branch === 'all' && btnAll) btnAll.classList.add('is-active');
+      if (branch === 'arguments' && btnArgs) btnArgs.classList.add('is-active');
+      if (branch === 'criticisms' && btnCrit) btnCrit.classList.add('is-active');
+
+      const searchEl = document.getElementById('concept-search');
+      filterMindmap(searchEl ? searchEl.value : '');
+    }
+
+    function filterMindmap(queryText) {
+      const query = (queryText || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.node-card');
+      const argBranch = document.getElementById('branch-arguments');
+      const critBranch = document.getElementById('branch-criticisms');
+      const wrapper = document.getElementById('branches-wrapper');
+
+      if (wrapper) {
+        wrapper.classList.toggle('is-single-branch', currentBranchFilter !== 'all');
+      }
+      if (argBranch) {
+        argBranch.style.display = currentBranchFilter === 'criticisms' ? 'none' : 'flex';
+      }
+      if (critBranch) {
+        critBranch.style.display = currentBranchFilter === 'arguments' ? 'none' : 'flex';
+      }
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const cardBranch = card.getAttribute('data-branch');
+        const branchMatches =
+          currentBranchFilter === 'all' || cardBranch === currentBranchFilter;
+        const text = (card.textContent || '').toLowerCase();
+        const queryMatches = !query || text.includes(query);
+
+        if (branchMatches && queryMatches) {
+          card.classList.remove('is-hidden');
+          visibleCount += 1;
+          if (query) {
+            card.querySelectorAll('.sub-node').forEach((sn) => {
+              const snText = (sn.textContent || '').toLowerCase();
+              if (snText.includes(query)) {
+                sn.classList.add('active');
+                const btn = sn.querySelector('.sub-node-trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+                const icon = sn.querySelector('.sub-node-icon');
+                if (icon) icon.textContent = '−';
+              }
+            });
+          }
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('empty-state');
+      if (emptyState) {
+        emptyState.classList.toggle('is-visible', visibleCount === 0);
+      }
+      updateProgress();
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById('concept-search');
+      if (searchEl) searchEl.value = '';
+      setBranchFilter('all');
+    }
+
+    function showNavFeedback(message) {
+      const banner = document.getElementById('nav-feedback');
+      const text = document.getElementById('nav-feedback-text');
+      if (text) text.textContent = message;
+      if (banner) banner.classList.add('is-visible');
+    }
+
+    function dismissNavFeedback() {
+      const banner = document.getElementById('nav-feedback');
+      if (banner) banner.classList.remove('is-visible');
+    }
+
+    function handleHomeNav() {
+      resetFilters();
+      collapseAllNodes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showNavFeedback(
+        `Returned to overview for The Cosmological Argument (AQA Paper 2 · Metaphysics of God Hub).`
+      );
+    }
+
+    function handleBackNav() {
+      if (historyStack.length > 0) {
+        const last = historyStack.pop();
+        if (last && last.type === 'toggle' && last.node) {
+          last.node.classList.toggle('active', last.prevState);
+          const btn = last.node.querySelector('.sub-node-trigger');
+          if (btn) btn.setAttribute('aria-expanded', last.prevState ? 'true' : 'false');
+          const icon = last.node.querySelector('.sub-node-icon');
+          if (icon) icon.textContent = last.prevState ? '−' : '+';
+          updateProgress();
+          showNavFeedback(`Reverted your last node toggle.`);
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showNavFeedback(
+        `Standalone Metaphysics of God module: The Cosmological Argument (no prior page in session).`
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
