@@ -1,183 +1,1744 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Level Philosophy</title>
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --card-border: #94a3b8;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-primary: #0369a1;
-            --accent-header: #075985;
-            --hover-bg: #f1f5f9;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>A Level Philosophy — AQA 7172 Revision &amp; Practice Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+      /* 1. Vitals base palette adapted to AQA Philosophy sky/slate practice suite */
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e2e8f0;
 
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
 
-        header {
-            padding: 2.5rem 1rem 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid #cbd5e1;
-            background: #ffffff;
-        }
+      /* Rules */
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
 
-        header h1 {
-            font-size: 2.8rem;
-            color: var(--accent-header);
-            font-weight: 700;
-        }
+      /* Accents (matching #0369a1 practice suite) */
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --accent-header: #0c4a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+      --secondary: #166534;
+      --tertiary: #15803d;
+      --error: #b91c1c;
+      --on-error: #ffffff;
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 3rem 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            width: 100%;
-            gap: 2rem;
-        }
+      /* Data series */
+      --data-1: #0369a1;
+      --data-2: #15803d;
+      --data-3: #b45309;
+      --data-4: #4338ca;
+      --data-context: #cbd5e1;
 
-        .modules-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            width: 100%;
-            max-width: 800px;
-        }
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
 
-        .module-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-top: 5px solid var(--accent-primary);
-            border-radius: 10px;
-            padding: 2.5rem 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            text-decoration: none;
-            color: var(--accent-header);
-            text-align: center;
-        }
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
 
-        .module-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(3, 105, 161, 0.15);
-        }
+      /* Style effects */
+      --top-bar: 5px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 4px 6px -1px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.04);
+      --card-lift-hover: 0 10px 15px -3px rgb(3 105 161 / 0.15), 0 4px 6px -2px rgb(15 23 42 / 0.05);
 
-        .module-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
+      /* 3. Shared tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: #0369a1;
 
-        .flashcard-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-top: 5px solid var(--accent-primary);
-            border-radius: 10px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            text-decoration: none;
-            color: var(--accent-header);
-            text-align: center;
-            width: 100%;
-            max-width: 800px;
-        }
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.3vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
 
-        .flashcard-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(3, 105, 161, 0.15);
-        }
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
 
-        .flashcard-card h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-        }
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
 
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid #cbd5e1;
-            background: #ffffff;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        @media (max-width: 768px) {
-            .modules-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-top: var(--top-bar);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    header h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .header-lede {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--body-size);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .kpi-tile[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .kpi-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+
+    .kpi-note {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    main.page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 1: Specification Area Hubs (2x2 Grid) */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .hub-wrapper {
+      container-type: inline-size;
+    }
+
+    .module-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--top-bar);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-lift-hover);
+      background-color: var(--surface-container-low);
+    }
+
+    .module-card:active {
+      transform: translateY(-1px);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .paper-chip {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .readiness-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readiness-chip[data-state="complete"] {
+      background-color: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .module-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .module-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+
+    .subtopic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .subtopic-tags li {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .card-footer-row {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .vocab-stat {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--primary);
+    }
+
+    /* Section 2: Practice & Exam Tools */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tool-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--top-bar);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-lift-hover);
+    }
+
+    .tool-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .tool-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .tool-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      flex: 1;
+    }
+
+    /* Official Specification Reference Card */
+    .spec-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: var(--space-md) var(--space-lg);
+      align-items: center;
+    }
+
+    .spec-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--accent-header);
+      margin: var(--space-xs) 0;
+    }
+
+    .spec-url-line {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      word-break: break-all;
+      margin-top: var(--space-xs);
+    }
+
+    .spec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .spec-drawer {
+      grid-column: 1 / -1;
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      display: none;
+    }
+
+    .spec-drawer.is-open {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .paper-summary {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .paper-summary h4 {
+      font-family: var(--font-headline);
+      font-size: var(--body-size);
+      font-weight: 800;
+      color: var(--accent-header);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .paper-summary p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn:active {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-quiet {
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-quiet[data-armed="true"] {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section 3: Syllabus Breakdown, Tracker & Quick Term Lookup */
+    .explorer-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .vocab-overview {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .vocab-overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .vocab-overview-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-official { background-color: var(--primary); }
+    .swatch-new { background-color: var(--tertiary); }
+
+    .distribution-bars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .dist-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .dist-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .dist-track {
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .dist-official {
+      background-color: var(--primary);
+      height: 100%;
+    }
+
+    .dist-new {
+      background-color: var(--tertiary);
+      height: 100%;
+    }
+
+    .dist-caption {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter & Search Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .search-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Two-column Explorer Body: Sub-Topic Checklist + Quick Term Lookup */
+    .explorer-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .subtopic-list {
+      display: grid;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .subtopic-row {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+
+    .subtopic-row[data-status="reviewing"] {
+      border-left-color: var(--warning);
+    }
+
+    .subtopic-row[data-status="ready"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .subtopic-code {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .subtopic-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subtopic-focus {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .status-toggle {
+      min-height: 44px;
+      min-width: 118px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .status-toggle:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .status-toggle[data-status="reviewing"] {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .status-toggle[data-status="ready"] {
+      background-color: var(--positive-bg);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    /* Quick Glossary Lookup Pane */
+    .glossary-pane {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .glossary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .glossary-head h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .glossary-count {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .term-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .term-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .term-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .term-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--accent-header);
+      margin: 0;
+    }
+
+    .status-badge {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-badge[data-type="new"] {
+      background-color: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .term-def {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .term-meta {
+      margin-top: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .tracker-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      border-top: var(--card-border);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Accessible Focus Ring */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @container (max-width: 399px) {
+      .card-top-row,
+      .card-footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .distribution-bars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .explorer-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spec-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .spec-actions {
+        justify-content: flex-start;
+      }
+      .spec-drawer.is-open {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: var(--space-md);
+      }
+      main.page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .modules-grid,
+      .kpi-strip,
+      .distribution-bars,
+      .controls-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .subtopic-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .status-toggle {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
+  <header>
+    <div class="header-inner">
+      <div>
+        <p class="kicker">AQA A-Level Philosophy &middot; Specification 7172</p>
         <h1>A Level Philosophy</h1>
-    </header>
+        <p class="header-lede">
+          </p>
+      </div>
+      <div class="kpi-strip" aria-label="Specification summary">
+        <div class="kpi-tile">
+          <span class="kpi-label">Specification</span>
+          <span class="kpi-value">4 Areas</span>
+          <span class="kpi-note">21 sub-topics &middot; Papers 1 &amp; 2</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Master Vocab</span>
+          <span class="kpi-value">257 Terms</span>
+          <span class="kpi-note">182 Official + 75 New</span>
+        </div>
+        <div class="kpi-tile" id="kpi-readiness-tile" data-status="neutral">
+          <span class="kpi-label">Topics Ready</span>
+          <span class="kpi-value" id="kpi-ready-count">0 / 21</span>
+          <span class="kpi-note" id="kpi-ready-note">Track progress below</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <div class="container">
-        <div class="modules-grid">
-            <a href="epistemology-hub.html" class="module-card">
-                <h3>Epistemology</h3>
-            </a>
+  <main class="page-grid">
 
-            <a href="moral philosophy-hub.html" class="module-card">
-                <h3>Moral Philosophy</h3>
-            </a>
+    <!-- Section 1: Four Specification Area Hubs -->
+    <section aria-labelledby="hubs-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="hubs-heading">Specification Area Hubs</h2>
+        <span class="section-meta">Paper 1 (Sections 3.1 &amp; 3.2) &middot; Paper 2 (Sections 3.3 &amp; 3.4)</span>
+      </div>
 
-            <a href="MoG-hub.html" class="module-card">
-                <h3>Metaphysics of God</h3>
-            </a>
-
-            <a href="mind-hub.html" class="module-card">
-                <h3>Metaphysics of the Mind</h3>
-            </a>
+      <div class="modules-grid">
+        <div class="hub-wrapper">
+          <a href="epistemology-hub.html" class="module-card">
+            <div class="card-top-row">
+              <span class="paper-chip">Paper 1 &middot; Section A &middot; 3.1</span>
+              <span class="readiness-chip" id="hub-ready-epi" data-state="progress">0 / 5 ready</span>
+            </div>
+            <div>
+              <h3>Epistemology</h3>
+              <p class="module-desc">
+                Definition of propositional knowledge, Gettier cases, theories of perception, rationalism vs. empiricism, and philosophical scepticism.
+              </p>
+            </div>
+            <ul class="subtopic-tags" aria-label="Epistemology sub-topics">
+              <li>3.1.1 What is knowledge?</li>
+              <li>3.1.2 Perception</li>
+              <li>3.1.3 Reason &amp; innatism</li>
+              <li>3.1.4 Limits of knowledge</li>
+              <li>Cross-topic terms</li>
+            </ul>
+            <div class="card-footer-row">
+              <span class="vocab-stat">60 terms (40 Official + 20 New)</span>
+              <span class="card-cta">Open hub <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
         </div>
 
-        <a href="terminology.html" class="flashcard-card">
-            <h3>Flashcards app (terminology)</h3>
+        <div class="hub-wrapper">
+          <a href="moral philosophy-hub.html" class="module-card">
+            <div class="card-top-row">
+              <span class="paper-chip">Paper 1 &middot; Section B &middot; 3.2</span>
+              <span class="readiness-chip" id="hub-ready-moral" data-state="progress">0 / 5 ready</span>
+            </div>
+            <div>
+              <h3>Moral Philosophy</h3>
+              <p class="module-desc">
+                Utilitarianism, Kantian deontological ethics, Aristotelian virtue ethics, four applied ethics issues, and meta-ethical realism vs. anti-realism.
+              </p>
+            </div>
+            <ul class="subtopic-tags" aria-label="Moral Philosophy sub-topics">
+              <li>3.2.1 Utilitarianism</li>
+              <li>3.2.1 Kantian Deontology</li>
+              <li>3.2.1 Virtue Ethics</li>
+              <li>3.2.2 Applied Ethics</li>
+              <li>3.2.3 Meta-Ethics</li>
+            </ul>
+            <div class="card-footer-row">
+              <span class="vocab-stat">95 terms (80 Official + 15 New)</span>
+              <span class="card-cta">Open hub <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hub-wrapper">
+          <a href="MoG-hub.html" class="module-card">
+            <div class="card-top-row">
+              <span class="paper-chip">Paper 2 &middot; Section A &middot; 3.3</span>
+              <span class="readiness-chip" id="hub-ready-mog" data-state="progress">0 / 7 ready</span>
+            </div>
+            <div>
+              <h3>Metaphysics of God</h3>
+              <p class="module-desc">
+                Coherence of divine attributes, ontological, design and cosmological arguments, the problem of evil, and religious language.
+              </p>
+            </div>
+            <ul class="subtopic-tags" aria-label="Metaphysics of God sub-topics">
+              <li>3.3.1 Concept of God</li>
+              <li>3.3.2 Ontological</li>
+              <li>3.3.2 Teleological</li>
+              <li>3.3.2 Cosmological</li>
+              <li>3.3.2 Problem of Evil</li>
+              <li>3.3.3 Religious Language</li>
+            </ul>
+            <div class="card-footer-row">
+              <span class="vocab-stat">52 terms (36 Official + 16 New)</span>
+              <span class="card-cta">Open hub <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hub-wrapper">
+          <a href="mind-hub.html" class="module-card">
+            <div class="card-top-row">
+              <span class="paper-chip">Paper 2 &middot; Section B &middot; 3.4</span>
+              <span class="readiness-chip" id="hub-ready-mind" data-state="progress">0 / 4 ready</span>
+            </div>
+            <div>
+              <h3>Metaphysics of the Mind</h3>
+              <p class="module-desc">
+                Qualia and intentionality, substance and property dualism, philosophical behaviourism, type identity, eliminative materialism, and functionalism.
+              </p>
+            </div>
+            <ul class="subtopic-tags" aria-label="Metaphysics of the Mind sub-topics">
+              <li>3.4.1 Meaning of &#8216;mind&#8217;</li>
+              <li>3.4.2 Dualist theories</li>
+              <li>3.4.3 Physicalist theories</li>
+              <li>3.4.4 Functionalism</li>
+            </ul>
+            <div class="card-footer-row">
+              <span class="vocab-stat">50 terms (26 Official + 24 New)</span>
+              <span class="card-cta">Open hub <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Practice Tools & Specification Reference -->
+    <section aria-labelledby="tools-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="tools-heading">Practice &amp; Exam Tools</h2>
+        <span class="section-meta">Terminology drills &middot; Past papers &middot; 25-mark essays</span>
+      </div>
+
+      <div class="tools-grid">
+        <a href="terminology.html" class="tool-card">
+          <span class="tool-kicker"><i data-lucide="layers" aria-hidden="true"></i> Vocabulary Bank</span>
+          <h3>Flashcards app (terminology)</h3>
+          <p>
+            Revise all 257 glossary entries across 21 sub-topics, pairing Official AQA Vocab (182) with 2019&ndash;2026 New Additions (75).
+          </p>
+          <span class="card-cta">Launch flashcards <i data-lucide="arrow-right" aria-hidden="true"></i></span>
         </a>
 
-        <a href="past-questions-hub.html" class="flashcard-card">
-            <h3>Past questions hub</h3>
+        <a href="past-questions-hub.html" class="tool-card">
+          <span class="tool-kicker"><i data-lucide="file-text" aria-hidden="true"></i> Question Bank</span>
+          <h3>Past questions hub</h3>
+          <p>
+            Practise 3-, 5-, 12-, and 25-mark AQA 7172 exam questions sorted by specification area and sub-topic.
+          </p>
+          <span class="card-cta">Open question bank <i data-lucide="arrow-right" aria-hidden="true"></i></span>
         </a>
 
-        <a href="25.html" class="flashcard-card">
-            <h3>Essay planning</h3>
+        <a href="25.html" class="tool-card">
+          <span class="tool-kicker"><i data-lucide="pen-tool" aria-hidden="true"></i> Extended Writing</span>
+          <h3>Essay planning</h3>
+          <p>
+            Build structured 25-mark essay plans with thesis statements, key arguments, objections, and philosophical replies.
+          </p>
+          <span class="card-cta">Open essay planner <i data-lucide="arrow-right" aria-hidden="true"></i></span>
         </a>
+      </div>
 
-        <a href="https://www.aqa.org.uk/subjects/philosophy/a-level/philosophy-7172/specification" target="_blank" rel="noopener noreferrer" class="flashcard-card">
-            <h3>A Level Philosophy on the AQA website</h3>
-        </a>
-    </div>
+      <div class="spec-card" role="region" aria-labelledby="aqa-spec-heading">
+        <div>
+          <span class="tool-kicker"><i data-lucide="book-open" aria-hidden="true"></i> Official Exam Board Specification</span>
+          <h3 id="aqa-spec-heading">A Level Philosophy on the AQA website</h3>
+          <p class="module-desc">
+            Full AQA Philosophy (7172) specification document on the AQA site:
+          </p>
+          <span class="spec-url-line" id="aqa-url-text">www.aqa.org.uk/subjects/philosophy/a-level/philosophy-7172/specification</span>
+        </div>
+        <div class="spec-actions">
+          <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+          <button type="button" class="btn" id="copy-spec-btn" onclick="copySpecAddress()">
+            <i data-lucide="copy" aria-hidden="true"></i> Copy AQA URL
+          </button>
+          <button type="button" class="btn btn-primary" id="toggle-spec-btn" aria-expanded="false" aria-controls="spec-drawer" onclick="toggleSpecOverview()">
+            Paper breakdown
+          </button>
+        </div>
+        <div class="spec-drawer" id="spec-drawer">
+          <div class="paper-summary">
+            <h4>Paper 1: Epistemology &amp; Moral Philosophy</h4>
+            <p>
+              Covers Section 3.1 Epistemology (5 sub-topics, 60 mapped terms) and Section 3.2 Moral Philosophy (5 sub-topics, 95 mapped terms: Utilitarianism, Kantian Deontology, Virtue Ethics, Applied Ethics, and Meta-Ethics).
+            </p>
+          </div>
+          <div class="paper-summary">
+            <h4>Paper 2: Metaphysics of God &amp; Metaphysics of the Mind</h4>
+            <p>
+              Covers Section 3.3 Metaphysics of God (7 sub-topics, 52 mapped terms) and Section 3.4 Metaphysics of the Mind (4 sub-topics, 50 mapped terms: Qualia &amp; Intentionality, Dualism, Physicalism, and Functionalism).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Section 3: Syllabus Tracker & Quick Vocabulary Lookup -->
+    <section aria-labelledby="explorer-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="explorer-heading">Specification Tracker &amp; Quick Term Lookup</h2>
+        <span class="section-meta">21 sub-topics &middot; Saved automatically in your workspace</span>
+      </div>
+
+      <div class="explorer-panel">
+        <!-- Grounded Vocabulary Distribution Bar -->
+        <div class="vocab-overview">
+          <div class="vocab-overview-head">
+            <h3 class="vocab-overview-title">Master Vocabulary Bank Coverage (257 Entries)</h3>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-official"></span> Official AQA Vocab (182)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-new"></span> 2019&ndash;2026 New Additions (75)</span>
+            </div>
+          </div>
+          <div class="distribution-bars">
+            <div class="dist-card">
+              <div class="dist-name"><span>3.1 Epistemology</span><span>60</span></div>
+              <div class="dist-track" role="img" aria-label="Epistemology: 40 Official AQA Vocab and 20 New Additions">
+                <div class="dist-official" style="width: 66.7%"></div>
+                <div class="dist-new" style="width: 33.3%"></div>
+              </div>
+              <div class="dist-caption">40 Official &middot; 20 New</div>
+            </div>
+            <div class="dist-card">
+              <div class="dist-name"><span>3.2 Moral Philosophy</span><span>95</span></div>
+              <div class="dist-track" role="img" aria-label="Moral Philosophy: 80 Official AQA Vocab and 15 New Additions">
+                <div class="dist-official" style="width: 84.2%"></div>
+                <div class="dist-new" style="width: 15.8%"></div>
+              </div>
+              <div class="dist-caption">80 Official &middot; 15 New</div>
+            </div>
+            <div class="dist-card">
+              <div class="dist-name"><span>3.3 Metaphysics of God</span><span>52</span></div>
+              <div class="dist-track" role="img" aria-label="Metaphysics of God: 36 Official AQA Vocab and 16 New Additions">
+                <div class="dist-official" style="width: 69.2%"></div>
+                <div class="dist-new" style="width: 30.8%"></div>
+              </div>
+              <div class="dist-caption">36 Official &middot; 16 New</div>
+            </div>
+            <div class="dist-card">
+              <div class="dist-name"><span>3.4 Metaphysics of Mind</span><span>50</span></div>
+              <div class="dist-track" role="img" aria-label="Metaphysics of Mind: 26 Official AQA Vocab and 24 New Additions">
+                <div class="dist-official" style="width: 52%"></div>
+                <div class="dist-new" style="width: 48%"></div>
+              </div>
+              <div class="dist-caption">26 Official &middot; 24 New</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="controls-row">
+          <div class="input-group">
+            <label for="term-search" class="input-label">Search sub-topics or key philosophical terms</label>
+            <input
+              type="search"
+              id="term-search"
+              class="search-input"
+              placeholder="Try Gettier, Euthyphro, qualia, Chinese Room, Foot, Mackie..."
+              oninput="handleSearchInput(this.value)"
+            >
+          </div>
+          <div class="input-group">
+            <label for="vocab-status-filter" class="input-label">Vocabulary status</label>
+            <select id="vocab-status-filter" class="select-input" onchange="handleStatusFilter(this.value)">
+              <option value="all">All entries</option>
+              <option value="official">Official AQA Vocab</option>
+              <option value="new">New Additions (2019&ndash;2026)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Filter by specification area">
+          <button type="button" class="filter-btn is-active" data-area="all" onclick="selectAreaFilter('all')">All Areas (21)</button>
+          <button type="button" class="filter-btn" data-area="epi" onclick="selectAreaFilter('epi')">3.1 Epistemology (5)</button>
+          <button type="button" class="filter-btn" data-area="moral" onclick="selectAreaFilter('moral')">3.2 Moral Philosophy (5)</button>
+          <button type="button" class="filter-btn" data-area="mog" onclick="selectAreaFilter('mog')">3.3 Metaphysics of God (7)</button>
+          <button type="button" class="filter-btn" data-area="mind" onclick="selectAreaFilter('mind')">3.4 Metaphysics of Mind (4)</button>
+        </div>
+
+        <!-- Two-Column Interactive Workspace -->
+        <div class="explorer-columns">
+          <div>
+            <div class="glossary-head" style="margin-bottom: var(--space-sm);">
+              <h3>Sub-Topic Readiness Checklist</h3>
+              <span class="glossary-count" id="subtopic-match-count">21 sub-topics shown</span>
+            </div>
+            <ul class="subtopic-list" id="subtopic-list"></ul>
+          </div>
+
+          <aside class="glossary-pane" aria-label="Quick terminology lookup">
+            <div class="glossary-head">
+              <h3>Quick Term Lookup</h3>
+              <span class="glossary-count" id="term-match-count">Showing key terms</span>
+            </div>
+            <div class="term-list" id="term-list"></div>
+          </aside>
+        </div>
+
+        <div class="tracker-footer">
+          <span class="section-meta" id="tracker-status-msg">Click any sub-topic button to cycle: Not started &rarr; Reviewing &rarr; Exam ready.</span>
+          <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset progress</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SUBTOPICS = [
+      { id: `3.1.1`, area: `epi`, code: `3.1.1`, title: `What is knowledge?`, focus: `Three kinds of knowledge, tripartite view (J+T+B), Gettier cases, and post-Gettier repairs.` },
+      { id: `3.1.2`, area: `epi`, code: `3.1.2`, title: `Perception as a source of knowledge`, focus: `Direct realism, indirect realism, Berkeley's idealism, illusion, hallucination, and veil of perception.` },
+      { id: `3.1.3`, area: `epi`, code: `3.1.3`, title: `Reason as a source of knowledge`, focus: `Innatism, tabula rasa, intuition and deduction, Hume's Fork, and synthetic a priori knowledge.` },
+      { id: `3.1.4`, area: `epi`, code: `3.1.4`, title: `The limits of knowledge`, focus: `Local vs. global scepticism, Descartes' three waves of doubt, and rationalist/empiricist replies.` },
+      { id: `3.1.5`, area: `epi`, code: `3.1 Cross`, title: `Cross-Topic & Argumentation Terminology`, focus: `A priori vs. a posteriori knowledge and arguments, rationalism, and empiricism.` },
+
+      { id: `3.2.1a`, area: `moral`, code: `3.2.1`, title: `Normative Ethics: Utilitarianism`, focus: `Bentham's quantitative vs. Mill's qualitative hedonism, preference/rule utilitarianism, and Nozick's experience machine.` },
+      { id: `3.2.1b`, area: `moral`, code: `3.2.1`, title: `Normative Ethics: Kantian Deontology`, focus: `Good will, duty, hypothetical vs. categorical imperatives, contradictions in conception/will, and Foot's critique.` },
+      { id: `3.2.1c`, area: `moral`, code: `3.2.1`, title: `Normative Ethics: Aristotelian Virtue Ethics`, focus: `Eudaimonia, function argument, doctrine of the mean, habituation, phronesis, and moral responsibility.` },
+      { id: `3.2.2`, area: `moral`, code: `3.2.2`, title: `Applied Ethics`, focus: `Stealing, simulated killing, eating animals, telling lies, catharsis, and sentience.` },
+      { id: `3.2.3`, area: `moral`, code: `3.2.3`, title: `Meta-Ethics: Moral Language, Realism & Anti-Realism`, focus: `Cognitivism vs. non-cognitivism, Moore's open question, Mackie's error theory, Ayer's emotivism, and Hare's prescriptivism.` },
+
+      { id: `3.3.1`, area: `mog`, code: `3.3.1`, title: `The Concept and Nature of 'God'`, focus: `Omniscience, omnipotence, omnibenevolence, eternal vs. everlasting God, paradox of the stone, and Euthyphro dilemma.` },
+      { id: `3.3.2a`, area: `mog`, code: `3.3.2`, title: `Ontological Arguments`, focus: `Anselm, Descartes, and Malcolm's a priori deductive arguments, Gaunilo's perfect island, and Kant on existence.` },
+      { id: `3.3.2b`, area: `mog`, code: `3.3.2`, title: `Teleological (Design) Arguments`, focus: `Hume's argument from analogy, Paley's spatial order, Swinburne's temporal order, and Hume's unique case objection.` },
+      { id: `3.3.2c`, area: `mog`, code: `3.3.2`, title: `Cosmological Arguments`, focus: `Kalam temporal causation, Aquinas' 1st & 2nd Ways, Descartes, Leibniz's PSR, fallacy of composition, and brute fact.` },
+      { id: `3.3.2d`, area: `mog`, code: `3.3.2`, title: `The Problem of Evil`, focus: `Moral vs. natural evil, logical vs. evidential problem, Plantinga's Free Will Defence, and Hick's soul-making.` },
+      { id: `3.3.3`, area: `mog`, code: `3.3.3`, title: `Religious Language`, focus: `Ayer's verification principle, Flew's falsification, Hick's eschatological verification, Mitchell's Partisan, and Hare's bliks.` },
+      { id: `3.3.4`, area: `mog`, code: `3.3 Cross`, title: `Cross-Topic & Argumentation Terms (God)`, focus: `Analogy, deductive vs. inductive arguments, fallacy of composition, necessary being, ontological, and predicate.` },
+
+      { id: `3.4.1`, area: `mind`, code: `3.4.1`, title: `What do we mean by 'mind'?`, focus: `Phenomenal consciousness (qualia) and intentionality as defining features of mental states.` },
+      { id: `3.4.2`, area: `mind`, code: `3.4.2`, title: `Dualist Theories (Substance & Property)`, focus: `Descartes' conceivability & indivisibility, interaction problems, zombies, Mary's room, and epiphenomenalism.` },
+      { id: `3.4.3`, area: `mind`, code: `3.4.3`, title: `Physicalist Theories`, focus: `Hard & soft behaviourism, mind-brain type identity, multiple realisability, and Churchlands' eliminative materialism.` },
+      { id: `3.4.4`, area: `mind`, code: `3.4.4`, title: `Functionalism`, focus: `Causal-role definitions, multiple realisability, Block's China Brain, inverted qualia, and Searle's Chinese Room.` }
+    ];
+
+    const QUICK_TERMS = [
+      { term: `Tripartite view of knowledge`, area: `epi`, code: `3.1.1`, status: `official`, def: `The classical analysis of propositional knowledge as justified true belief (J+T+B): S knows that p iff S is justified in believing p, p is true, and S believes p.` },
+      { term: `Epistemic luck / Lucky true belief`, area: `epi`, code: `3.1.1`, status: `new`, def: `When a belief happens to be true by accident or coincidence rather than because of justification or epistemic competence (as in Gettier cases).` },
+      { term: `Apt belief (Sosa's AAA model)`, area: `epi`, code: `3.1.1`, status: `new`, def: `In Ernest Sosa's virtue epistemology, a belief is knowledge iff it is accurate (true), adroit (skilfully formed), and accurate because it is adroit.` },
+      { term: `Reliabilism`, area: `epi`, code: `3.1.1`, status: `official`, def: `The view that S knows that p iff p is true, S believes p, and S's belief that p was caused by a reliable cognitive process.` },
+      { term: `Direct realism`, area: `epi`, code: `3.1.2`, status: `official`, def: `The view that the immediate objects of perception are mind-independent objects and their properties, perceived directly without intermediary sense-data.` },
+      { term: `Disjunctivism (metaphysical)`, area: `epi`, code: `3.1.2`, status: `new`, def: `A direct realist reply rejecting the common factor principle: veridical perception and illusion/hallucination are fundamentally different mental states.` },
+      { term: `Veil of perception`, area: `epi`, code: `3.1.2`, status: `new`, def: `The sceptical problem for indirect realism: if we only perceive mind-dependent sense-data, they cut us off from verifying external mind-independent objects.` },
+      { term: `The 'Master' argument (Berkeley)`, area: `epi`, code: `3.1.2`, status: `official`, def: `Berkeley's argument that conceiving of an unconceived, mind-independent object is a contradiction because conceiving of it makes it an idea in your mind.` },
+      { term: `Hume's Fork`, area: `epi`, code: `3.1.3`, status: `official`, def: `Division of objects of inquiry into relations of ideas (analytic, a priori, necessary) and matters of fact (synthetic, a posteriori, contingent).` },
+      { term: `Cartesian Circle`, area: `epi`, code: `3.1.3`, status: `new`, def: `Circularity objection against Descartes: he trusts clear and distinct ideas because God guarantees them, yet uses clear and distinct ideas to prove God exists.` },
+      { term: `Dispositional innatism`, area: `epi`, code: `3.1.3`, status: `new`, def: `Leibniz's view that innate truths exist from birth as unconscious tendencies or dispositions (like veins in marble), triggered by sense experience.` },
+      { term: `Descartes' waves of doubt`, area: `epi`, code: `3.1.4`, status: `official`, def: `Three escalating stages of doubt in Meditation 1: illusion, the dream argument, and the Evil Demon hypothesis.` },
+      { term: `Sceptical hypothesis`, area: `epi`, code: `3.1.4`, status: `new`, def: `A scenario (e.g., Evil Demon or Brain in a Vat) subjectively indistinguishable from normal experience in which our external-world beliefs are false.` },
+
+      { term: `Qualitative hedonistic utilitarianism (Mill)`, area: `moral`, code: `3.2.1`, status: `official`, def: `An action is right iff it maximises utility, where utility is pleasure/absence of pain and higher intellectual pleasures outweigh lower bodily ones.` },
+      { term: `Rule worship (and collapse)`, area: `moral`, code: `3.2.1`, status: `new`, def: `The dilemma that a rule utilitarian either irrationally follows rules when breaking them maximises utility, or allows exceptions and collapses into act utilitarianism.` },
+      { term: `Whether pleasure is the only good (Nozick)`, area: `moral`, code: `3.2.1`, status: `official`, def: `Nozick's experience machine shows we would not plug in for life because we value authentic action, character, and contact with reality—not pleasure alone.` },
+      { term: `The first formulation of the categorical imperative`, area: `moral`, code: `3.2.1`, status: `official`, def: `Act only according to maxims which you can will as a universal law without contradiction (tested via contradiction in conception and in the will).` },
+      { term: `Autonomy and Heteronomy (Kant)`, area: `moral`, code: `3.2.1`, status: `new`, def: `Autonomy is rational self-governance (acting out of duty); heteronomy is having one's will governed by external influences or inclinations.` },
+      { term: `Morality is a system of hypothetical imperatives (Foot)`, area: `moral`, code: `3.2.1`, status: `official`, def: `Philippa Foot's objection that moral imperatives are hypothetical because disobeying them is not irrational unless they conflict with our aims.` },
+      { term: `Eudaimonia (Aristotle)`, area: `moral`, code: `3.2.1`, status: `official`, def: `The final human good desirable for its own sake—best translated as 'flourishing' or living and doing well across a complete life.` },
+      { term: `Doctrine of the mean (Aristotle)`, area: `moral`, code: `3.2.1`, status: `official`, def: `Virtue exists as a relative mean between a vice of deficiency and a vice of excess, applying to both actions and feelings.` },
+      { term: `Moral luck`, area: `moral`, code: `3.2.1`, status: `new`, def: `When factors beyond an agent's control (such as upbringing or external goods) affect moral praiseworthiness or flourishing.` },
+      { term: `Sentience (and Moral status)`, area: `moral`, code: `3.2.2`, status: `new`, def: `The capacity to experience pleasure, pain, and suffering—grounding animal moral status in utilitarianism, unlike Kant's focus on rational agency.` },
+      { term: `Catharsis`, area: `moral`, code: `3.2.2`, status: `new`, def: `Safe psychological purging or release of negative emotions through fiction or drama, used in Aristotelian discussions of simulated killing.` },
+      { term: `Moore's 'open question argument'`, area: `moral`, code: `3.2.3`, status: `official`, def: `Since "It is X, but is it morally good?" is always open, "morally good" is not reducible to any natural property (exposing the Naturalistic Fallacy).` },
+      { term: `Error theory (Mackie)`, area: `moral`, code: `3.2.3`, status: `official`, def: `Moral anti-realism + cognitivism: there are no mind-independent moral properties, so all moral claims presupposing them are systematically false.` },
+      { term: `Frege-Geach problem`, area: `moral`, code: `3.2.3`, status: `new`, def: `Moral terms retain the same meaning in unasserted contexts (such as conditionals), challenging non-cognitivist accounts of moral reasoning.` },
+
+      { term: `Euthyphro dilemma`, area: `mog`, code: `3.3.1`, status: `official`, def: `Does God command what is good because it is good (limiting sovereignty), or is it good because God commands it (making morality arbitrary)?` },
+      { term: `Paradox of the stone`, area: `mog`, code: `3.3.1`, status: `new`, def: `Argument against omnipotence: whether God can or cannot create a stone too heavy for God to lift, God appears limited.` },
+      { term: `Eternal vs. Everlasting (God)`, area: `mog`, code: `3.3.1`, status: `official`, def: `Eternal means timeless (outside temporal succession); everlasting means existing without beginning or end throughout all of time.` },
+      { term: `Perfect island objection (Gaunilo)`, area: `mog`, code: `3.3.2`, status: `official`, def: `A reductio ad absurdum against Anselm: using the same reasoning for a 'greatest conceivable island' absurdly proves such an island must exist.` },
+      { term: `Existence is not a predicate (Kant)`, area: `mog`, code: `3.3.2`, status: `official`, def: `Kant's objection that existence adds nothing to the concept of a being (100 real coins have no more properties than 100 possible coins).` },
+      { term: `Unique case objection (Hume)`, area: `mog`, code: `3.3.2`, status: `new`, def: `Analogical inference requires repeated observations of cause-effect pairs, yet the universe is unique—we have never observed other universes being designed.` },
+      { term: `Actual infinity vs. Potential infinity`, area: `mog`, code: `3.3.2`, status: `new`, def: `A potential infinity grows without limit, whereas an actual infinity is a completed infinite collection—argued impossible in the Kalam cosmological argument.` },
+      { term: `Brute fact`, area: `mog`, code: `3.3.2`, status: `new`, def: `A state of affairs with no further explanation; Bertrand Russell argued the universe may simply be 'just there, and that's all'.` },
+      { term: `Free Will Defence (Plantinga)`, area: `mog`, code: `3.3.2`, status: `new`, def: `A world with genuinely free moral agents is more valuable than automata, and even an omnipotent God cannot force free choice of the good.` },
+      { term: `Epistemic distance (Hick)`, area: `mog`, code: `3.3.2`, status: `new`, def: `Cognitive and moral space between God and humans created by an ambiguous world with evil, preventing coercion so faith and virtue are freely chosen.` },
+      { term: `Falsification principle (Flew)`, area: `mog`, code: `3.3.3`, status: `new`, def: `A statement is factually meaningful only if some conceivable state of affairs could count against it, lest claims die 'the death of a thousand qualifications'.` },
+      { term: `Blik (Hare)`, area: `mog`, code: `3.3.3`, status: `official`, def: `An unfalsifiable attitude or framework toward the world (like a religious viewpoint) that shapes how we interpret evidence and act.` },
+
+      { term: `Qualia`, area: `mind`, code: `3.4.1`, status: `official`, def: `Intrinsic, non-intentional, introspectively accessible phenomenal properties of conscious experience—"what it is like" to undergo a mental state.` },
+      { term: `Intentionality`, area: `mind`, code: `3.4.1`, status: `new`, def: `The 'aboutness' or directedness of mental states (such as beliefs and desires) toward an intentional object, which need not exist.` },
+      { term: `Conceivability argument (Descartes)`, area: `mind`, code: `3.4.2`, status: `official`, def: `Since we clearly conceive of mind (unextended thinking) without body (extended unthinking), they could exist apart and are distinct substances.` },
+      { term: `Causal closure of the physical`, area: `mind`, code: `3.4.2`, status: `new`, def: `Every physical event has a sufficient prior physical cause within the physical universe—used in the empirical interaction problem against dualism.` },
+      { term: `Philosophical zombies`, area: `mind`, code: `3.4.2`, status: `official`, def: `Exact molecule-for-molecule physical duplicates of humans lacking consciousness or qualia, used by Chalmers against physicalism.` },
+      { term: `New knowledge / old fact response`, area: `mind`, code: `3.4.2`, status: `official`, def: `Physicalist reply (Loar/Papineau) to Mary's room: Mary learns an old physical fact in a new way by acquiring phenomenal concepts.` },
+      { term: `Masked Man Fallacy`, area: `mind`, code: `3.4.2`, status: `new`, def: `Invalidly inferring non-identity from conceiving/believing different things under two descriptions, raised against Descartes and Chalmers.` },
+      { term: `Hard vs. Soft philosophical behaviourism`, area: `mind`, code: `3.4.3`, status: `new`, def: `Hempel's hard behaviourism translates mental talk into physical movement statements; Ryle's soft behaviourism analyses it as multi-track dispositions.` },
+      { term: `Putnam's 'Super-Spartans'`, area: `mind`, code: `3.4.3`, status: `new`, def: `Community trained to suppress all pain behaviour while still feeling pain (and perfect actors simulating pain without feeling it), refuting behaviourism.` },
+      { term: `Multiple realisability (Type Identity)`, area: `mind`, code: `3.4.3`, status: `official`, def: `Putnam's objection that the same mental state (e.g., pain) can be instantiated by different neural states across species (humans vs. octopuses).` },
+      { term: `Self-refutation objection (Eliminative Materialism)`, area: `mind`, code: `3.4.3`, status: `new`, def: `Claiming 'beliefs do not exist' appears self-defeating because asserting and arguing for the thesis presupposes beliefs and truth-apt propositions.` },
+      { term: `Block's China thought experiment`, area: `mind`, code: `3.4.4`, status: `new`, def: `Connected citizens simulating a brain's causal organisation would satisfy functionalism while plausibly lacking qualia ('absent qualia').` },
+      { term: `Searle's Chinese Room (Syntax vs. Semantics)`, area: `mind`, code: `3.4.4`, status: `new`, def: `Manipulating Chinese symbols by an English rulebook passes the Turing Test without understanding, showing syntax is insufficient for semantics.` }
+    ];
+
+    const STATUS_CYCLE = [`none`, `reviewing`, `ready`];
+    const STATUS_LABELS = {
+      none: `Not started`,
+      reviewing: `Reviewing`,
+      ready: `Exam ready`
+    };
+
+    const APP_STATE = {
+      areaFilter: `all`,
+      vocabFilter: `all`,
+      searchQuery: ``,
+      progress: {}
+    };
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.progress && typeof saved.progress === `object`) {
+            APP_STATE.progress = saved.progress;
+          }
+        }
+      } catch (err) {
+        const msg = document.getElementById(`tracker-status-msg`);
+        if (msg) msg.textContent = `Could not restore saved progress; starting fresh for this session.`;
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({ progress: APP_STATE.progress });
+        }
+      } catch (err) {
+        const msg = document.getElementById(`tracker-status-msg`);
+        if (msg) msg.textContent = `Unable to save progress right now. Your current view remains active.`;
+      }
+    }
+
+    function getSubtopicStatus(id) {
+      const val = APP_STATE.progress[id];
+      return STATUS_CYCLE.includes(val) ? val : `none`;
+    }
+
+    function updateReadinessSummary() {
+      const areaTotals = { epi: 0, moral: 0, mog: 0, mind: 0 };
+      const areaReady = { epi: 0, moral: 0, mog: 0, mind: 0 };
+      let totalReady = 0;
+
+      for (const st of SUBTOPICS) {
+        areaTotals[st.area] += 1;
+        if (getSubtopicStatus(st.id) === `ready`) {
+          areaReady[st.area] += 1;
+          totalReady += 1;
+        }
+      }
+
+      const kpiCount = document.getElementById(`kpi-ready-count`);
+      const kpiNote = document.getElementById(`kpi-ready-note`);
+      const kpiTile = document.getElementById(`kpi-readiness-tile`);
+      if (kpiCount) kpiCount.textContent = `${totalReady} / ${SUBTOPICS.length}`;
+      if (kpiNote) {
+        kpiNote.textContent = totalReady === SUBTOPICS.length
+          ? `All 21 sub-topics ready`
+          : (totalReady > 0 ? `Saved to workspace` : `Track progress below`);
+      }
+      if (kpiTile) {
+        kpiTile.dataset.status = totalReady > 0 ? `ok` : `neutral`;
+      }
+
+      const badgeMap = [
+        [`hub-ready-epi`, `epi`],
+        [`hub-ready-moral`, `moral`],
+        [`hub-ready-mog`, `mog`],
+        [`hub-ready-mind`, `mind`]
+      ];
+      for (const [elId, areaKey] of badgeMap) {
+        const el = document.getElementById(elId);
+        if (!el) continue;
+        const ready = areaReady[areaKey];
+        const total = areaTotals[areaKey];
+        el.textContent = `${ready} / ${total} ready`;
+        el.dataset.state = ready === total ? `complete` : `progress`;
+      }
+    }
+
+    function renderSubtopics() {
+      const list = document.getElementById(`subtopic-list`);
+      const countEl = document.getElementById(`subtopic-match-count`);
+      if (!list) return;
+
+      const query = APP_STATE.searchQuery.trim().toLowerCase();
+      const filtered = SUBTOPICS.filter(st => {
+        const areaMatch = APP_STATE.areaFilter === `all` || st.area === APP_STATE.areaFilter;
+        const textMatch = !query
+          || st.title.toLowerCase().includes(query)
+          || st.focus.toLowerCase().includes(query)
+          || st.code.toLowerCase().includes(query);
+        return areaMatch && textMatch;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} of ${SUBTOPICS.length} sub-topics`;
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<li class="empty-state">No sub-topics match &ldquo;${escapeHtml(APP_STATE.searchQuery)}&rdquo;. Clear the search box or switch specification area to view all 21 sub-topics.</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(st => {
+        const status = getSubtopicStatus(st.id);
+        const label = STATUS_LABELS[status];
+        return `
+          <li class="subtopic-row" data-status="${status}">
+            <div>
+              <span class="subtopic-code">${escapeHtml(st.code)}</span>
+              <p class="subtopic-name">${escapeHtml(st.title)}</p>
+              <p class="subtopic-focus">${escapeHtml(st.focus)}</p>
+            </div>
+            <button
+              type="button"
+              class="status-toggle"
+              data-status="${status}"
+              aria-label="Set readiness status for ${escapeHtml(st.title)}: currently ${label}"
+              onclick="cycleSubtopicStatus('${st.id}')"
+            >${label}</button>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function renderTerms() {
+      const container = document.getElementById(`term-list`);
+      const countEl = document.getElementById(`term-match-count`);
+      if (!container) return;
+
+      const query = APP_STATE.searchQuery.trim().toLowerCase();
+      const filtered = QUICK_TERMS.filter(item => {
+        const areaMatch = APP_STATE.areaFilter === `all` || item.area === APP_STATE.areaFilter;
+        const statusMatch = APP_STATE.vocabFilter === `all` || item.status === APP_STATE.vocabFilter;
+        const textMatch = !query
+          || item.term.toLowerCase().includes(query)
+          || item.def.toLowerCase().includes(query)
+          || item.code.toLowerCase().includes(query);
+        return areaMatch && statusMatch && textMatch;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} quick-lookup entries (257 total in Flashcards app)`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>No quick-lookup terms match this filter.</p>
+            <p style="margin-top: var(--space-xs);">Try another search word, or open <strong>Flashcards app (terminology)</strong> for all 257 entries.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const badgeText = item.status === `new` ? `New Addition` : `Official AQA Vocab`;
+        return `
+          <article class="term-card">
+            <div class="term-top">
+              <h4 class="term-title">${escapeHtml(item.term)}</h4>
+              <span class="status-badge" data-type="${item.status}">${badgeText}</span>
+            </div>
+            <p class="term-def">${escapeHtml(item.def)}</p>
+            <div class="term-meta">Section ${escapeHtml(item.code)}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function selectAreaFilter(area) {
+      APP_STATE.areaFilter = area;
+      const buttons = document.querySelectorAll(`.filter-btn`);
+      for (const btn of buttons) {
+        btn.classList.toggle(`is-active`, btn.dataset.area === area);
+      }
+      renderSubtopics();
+      renderTerms();
+    }
+
+    function handleStatusFilter(val) {
+      APP_STATE.vocabFilter = val;
+      renderTerms();
+    }
+
+    function handleSearchInput(val) {
+      APP_STATE.searchQuery = val;
+      renderSubtopics();
+      renderTerms();
+    }
+
+    async function cycleSubtopicStatus(id) {
+      const current = getSubtopicStatus(id);
+      const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(current) + 1) % STATUS_CYCLE.length];
+      if (next === `none`) {
+        delete APP_STATE.progress[id];
+      } else {
+        APP_STATE.progress[id] = next;
+      }
+      updateReadinessSummary();
+      renderSubtopics();
+      await persistState();
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset progress`;
+      APP_STATE.progress = {};
+      updateReadinessSummary();
+      renderSubtopics();
+      await persistState();
+      const msg = document.getElementById(`tracker-status-msg`);
+      if (msg) msg.textContent = `Progress cleared. Click any sub-topic button to start tracking again.`;
+    }
+
+    function toggleSpecOverview() {
+      const drawer = document.getElementById(`spec-drawer`);
+      const btn = document.getElementById(`toggle-spec-btn`);
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide paper breakdown` : `Paper breakdown`;
+    }
+
+    async function copySpecAddress() {
+      const urlEl = document.getElementById(`aqa-url-text`);
+      const feedback = document.getElementById(`copy-feedback`);
+      if (!urlEl) return;
+      const text = urlEl.textContent.trim();
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(text);
+          if (feedback) feedback.textContent = `Address copied to clipboard`;
+        } else if (feedback) {
+          feedback.textContent = `Select and copy: ${text}`;
+        }
+      } catch (err) {
+        if (feedback) feedback.textContent = `Copy unavailable in this frame — select the address text manually.`;
+      }
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      updateReadinessSummary();
+      renderSubtopics();
+      renderTerms();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
 </body>
 </html>
