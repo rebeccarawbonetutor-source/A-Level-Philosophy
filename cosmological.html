@@ -808,39 +808,16 @@
     </div>
   </header>
 
-  <main class="container page-grid">
-    <div class="mindmap-toolbar" aria-label="Mindmap controls">
-      <div class="toolbar-search">
-        <label class="toolbar-label" for="concept-search">Filter by philosopher, term, or argument</label>
-        <input
-          type="search"
-          id="concept-search"
-          class="search-input"
-          oninput="filterMindmap(this.value)"
-        >
-      </div>
-
-      <div class="toolbar-actions">
-        <button type="button" class="tool-btn is-active" id="filter-all" onclick="setBranchFilter('all')">All branches</button>
-        <button type="button" class="tool-btn" id="filter-arguments" onclick="setBranchFilter('arguments')">Arguments only</button>
-        <button type="button" class="tool-btn" id="filter-criticisms" onclick="setBranchFilter('criticisms')">Objections only</button>
-        <button type="button" class="tool-btn is-primary" onclick="expandAllNodes()">Expand all</button>
-        <button type="button" class="tool-btn" onclick="collapseAllNodes()">Collapse all</button>
-      </div>
-    </div>
-
-    <div class="mindmap">
+     <div class="mindmap">
       <div class="root-node">
         The Cosmological Argument
-        <span class="root-node-sub">From the cosmos, change, beginnings, or contingency to a first cause or necessary being</span>
       </div>
 
       <div class="branches-wrapper" id="branches-wrapper">
         <!-- LEFT COLUMN: Core Concepts & Cosmological Arguments -->
         <section class="branch-column" id="branch-arguments" aria-label="Core concepts and cosmological arguments">
           <div class="branch-group-header">
-            Core concepts &amp; cosmological arguments
-            <span class="branch-group-desc">A posteriori deductive arguments from temporal beginnings, motion, causation, and contingency</span>
+            Cosmological arguments
           </div>
 
           <!-- 1. Foundations & Terminology -->
@@ -1064,11 +1041,10 @@
           </article>
         </section>
 
-        <!-- RIGHT COLUMN: Objections, Criticisms & Responses -->
+        <!-- RIGHT COLUMN: Criticisms & Responses -->
         <section class="branch-column" id="branch-criticisms" aria-label="Objections, criticisms and responses">
           <div class="branch-group-header">
-            Objections, criticisms &amp; responses
-            <span class="branch-group-desc">Core challenges from Hume, Russell, Mackie, and Cantor, with philosophical replies</span>
+            Criticisms &amp; responses
           </div>
 
           <!-- 1. Infinite Series -->
@@ -1113,7 +1089,7 @@
             <div class="sub-nodes-container">
               <div class="sub-node">
                 <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
-                  <span>Hume’s Fork critique &amp; replies from Anscombe and Craig</span>
+                  <span>Hume’s Fork &amp; replies from Anscombe and Craig</span>
                   <span class="sub-node-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="sub-content">
@@ -1133,7 +1109,7 @@
           <article class="node-card" data-branch="criticisms">
             <div class="node-header">
               <h2>3. The fallacy of composition</h2>
-              <span class="badge">Russell critique</span>
+              <span class="badge">Russell</span>
             </div>
             <div class="sub-nodes-container">
               <div class="sub-node">
@@ -1168,7 +1144,7 @@
             <div class="sub-nodes-container">
               <div class="sub-node">
                 <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
-                  <span>Hume &amp; Russell’s critique vs. Hick’s factual necessity</span>
+                  <span>Hume &amp; Russell</span>
                   <span class="sub-node-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="sub-content">
@@ -1208,8 +1184,6 @@
           <article class="node-card" data-branch="criticisms">
             <div class="node-header">
               <h2>Summary of objections</h2>
-              <span class="badge">Exam synthesis</span>
-            </div>
             <div class="sub-nodes-container">
               <div class="sub-node">
                 <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
